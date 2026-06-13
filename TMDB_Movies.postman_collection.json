@@ -1,0 +1,202 @@
+{
+  "info": {
+    "_postman_id": "3d4dca90-dab3-4014-a5a8-9e340754cb9c",
+    "name": "TMDB_Movies",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53718955",
+    "_collection_link": "https://go.postman.co/collection/53718955-3d4dca90-dab3-4014-a5a8-9e340754cb9c?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Search Movies By Keyword",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Search TV Shows by Name",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Get Movie Details by Movie ID",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Get Movie Credits (Cast & Crew)",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Get Popular Movies",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const response = pm.response.json();\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "    });\r",
+              "    \r",
+              "\r",
+              "    pm.test(\"Response time is less than 200ms\", function () {\r",
+              "        pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+              "        });\r",
+              "\r",
+              "        pm.test(\"Movie count is greater than 0\", function () {\r",
+              "            pm.expect(response.results.length).to.be.above(0);\r",
+              "            });\r",
+              "\r",
+              "pm.test (\"Response contains results[] with 20 items per page\", function () {\r",
+              "    pm.expect(response.results.length).to.equal(20);\r",
+              "    });\r",
+              "\r",
+              "pm.test(\"Validate presence of: page, total_pages, total_results \", function () {\r",
+              "    pm.expect(response).to.have.property('page');\r",
+              "    pm.expect(response).to.have.property('total_pages');\r",
+              "    pm.expect(response).to.have.property('total_results');\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Check that each movie includes: id, title, vote_average, popularity \", function () {\r",
+              "    response.results.forEach(movie => {\r",
+              "        pm.expect(movie).to.have.property('id');\r",
+              "        pm.expect(movie).to.have.property('title');\r",
+              "        pm.expect(movie).to.have.property('vote_average');\r",
+              "        pm.expect(movie).to.have.property('popularity');\r",
+              "        });\r",
+              "\r",
+              "pm.test\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{bearer_token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/movie/popular?language=en-US&page=1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "movie",
+            "popular"
+          ],
+          "query": [
+            {
+              "key": "language",
+              "value": "en-US"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get TV Show Details by ID",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Get Movie Genres List",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Discover Movies by Genre",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Get Now Playing Movies",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Get Person Details (Actor/Director)",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Add Movie to Watchlist",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{bearer_token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \r\n    \"media_type\": \"movie\", \r\n    \"media_id\": 550, \r\n    \"watchlist\": true\r\n} ",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}account/100/watchlist",
+          "host": [
+            "{{base_url}}account"
+          ],
+          "path": [
+            "100",
+            "watchlist"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
